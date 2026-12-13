@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Divyans1h/kubernetes-veeraops-ecommerce-microservices-app.git
+    repoURL: https://github.com/Divyans1h/kubernetes-DIVYANSH-ecommerce-microservices-app.git
     path: frontend/books
     targetRevision: main
   destination:
