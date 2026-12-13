@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: furniture-deployment
+  labels:
+    app: furniture
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: furniture
+  template:
+    metadata:
+      labels:
+        app: furniture
+    spec:
+      containers:
+      - name: furniture
+        image: 313476888052.dkr.ecr.us-east-1.amazonaws.com/shopping-site-furniture:e8c8cb7c09334d2c46c973d17eabbd54e6c24bca
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: furniture-service
+  labels:
+    app: furniture
+spec:
+  type: ClusterIP
+  selector:
+    app: furniture
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
