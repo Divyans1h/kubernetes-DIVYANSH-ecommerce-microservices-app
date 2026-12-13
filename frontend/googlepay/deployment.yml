@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: googlepay-deployment
+  labels:
+    app: googlepay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: googlepay
+  template:
+    metadata:
+      labels:
+        app: googlepay
+    spec:
+      containers:
+      - name: googlepay
+        image: 313476888052.dkr.ecr.us-east-1.amazonaws.com/shopping-site-googlepay:e8c8cb7c09334d2c46c973d17eabbd54e6c24bca
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: googlepay-service
+  labels:
+    app: googlepay
+spec:
+  type: ClusterIP
+  selector:
+    app: googlepay
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
