@@ -3,7 +3,8 @@
 A cloud-native e-commerce application deployed on **Amazon EKS** using **Terraform, Kubernetes, Argo CD, NGINX Ingress, Amazon RDS for MySQL, and GitHub**.
 
 The application is split into a main storefront, multiple category frontends, and a Flask backend. Argo CD watches the GitHub repository and synchronizes Kubernetes manifests to the EKS cluster.
-
+![website-image1](images/p1.png)
+![website-image1](images/p2.png)
 > **Security notice:** Do not commit passwords, Google App Passwords, AWS access keys, database credentials, or tokens to Git. The current project files include credential values in configuration. Rotate any credentials that have been exposed, remove them from tracked files, and use Kubernetes Secrets or a secrets manager. Use placeholders in this README only.
 
 ---
@@ -45,11 +46,13 @@ The Kubernetes namespace used by the Argo CD application manifests is `microserv
 
 ## Architecture
 
-![Cloud Cart AWS EKS Microservices Architecture](cloud-cart-architecture.png)
+![Cloud Cart AWS EKS Microservices Architecture](images/project-architecture.png)
 
 If you use a different filename for the architecture image, update the image link above. Add the architecture image to the repository root so it appears on GitHub.
 
 ### High-level architecture
+
+
 
 ```text
                          Customers / Web Browser
